@@ -21,10 +21,6 @@
   <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
   [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
 
-## Description
-
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
-
 ## Project setup
 
 ```bash
@@ -38,10 +34,7 @@ $ npm install
 $ npm run start
 
 # watch mode
-$ npm run start:dev
-
-# production mode
-$ npm run start:prod
+$ npm run dev
 ```
 
 ## Run tests
@@ -57,42 +50,140 @@ $ npm run test:e2e
 $ npm run test:cov
 ```
 
-## Deployment
+# Note Nest API
 
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
+A note taking API made with NestJs, Google OAuth, and MongoDB for Zeniark's technical assessment </br> By <i>Jeremias Bulanadi</i>.
 
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
+## Features
+
+- **User Management**: Create, read, update, and delete users
+- **Note Management**: Create, read, update, and delete notes with ownership protection
+- **Authentication**: Google OAuth integration for secure user authentication
+- **Authorization**: Role-based access control (USER, ADMIN)
+- **Pagination**: Built-in pagination for note listings
+- **Tagging**: Organize notes with custom tags
+- **API Documentation**: Complete Swagger/OpenAPI documentation
+
+## Prerequisites
+
+- Node.js (v18 or higher)
+- MongoDB
+- Google OAuth credentials
+
+## Installation
 
 ```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
+npm install
 ```
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+## Environment Variables
 
-## Resources
+Should be included for the sake of the assessment.</br>
+Possibly sensitive credentials will be replaced after the assessment.
 
-Check out a few resources that may come in handy when working with NestJS:
+## Running & Testing the app
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
+Run the backend:
 
-## Support
+```bash
+# development
+npm run dev
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+```
 
-## Stay in touch
+Then you can either test the endpoints using Postman, or the SwaggerDocs through **http://localhost:3000/api** , which is more convenient.
 
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
+## API Documentation
+
+The API documentation is automatically generated using Swagger/OpenAPI and is available at:
+
+**http://localhost:3000/api**
+
+Provided that the project is currently running.
+
+### Features of the Documentation
+
+- **Interactive API Explorer**: Test endpoints directly from the browser
+- **Authentication Support**: JWT Bearer token authentication
+- **Request/Response Examples**: Detailed examples for all endpoints
+- **Schema Definitions**: Complete data models and validation rules
+- **Error Responses**: Comprehensive error documentation
+- **Filtering and Search**: Built-in filtering capabilities
+
+### API Endpoints
+
+#### Authentication (`/auth`)
+
+- `GET /auth/google`
+  - Initiate Google OAuth authentication
+  - Use this route on a browser to authenticate and retrieve access token
+- `GET /auth/google/callback`
+  - Handles Google OAuth callback
+  - Should not be manually navigated to
+
+#### Users (`/users`)
+
+- `POST /users` - Create a new user
+- `GET /users` - Get all users
+- `GET /users/:id` - Get user by ID
+- `PATCH /users/:id`
+  - Update user (requires authentication)
+  - Has ownership guards (bypassed by admin role)
+- `DELETE /users/:id`
+  - Delete user (requires authentication)
+  - Has ownership guards (bypassed by admin role)
+- `PATCH /users/:id/admin`
+  - Make user an admin
+  - No guards, purely out of convenience's sake of making an admin user
+
+#### Notes (`/notes`)
+
+- `POST /notes` - Create a new note (requires authentication)
+- `GET /notes` - Get all notes with pagination and filtering
+- `GET /notes/:id` - Get note by ID
+- `PUT /notes/:id`
+  - Update note (requires authentication)
+  - Has ownership guards (bypassed by admin role)
+- `DELETE /notes/:id`
+  - Delete note (requires authentication)
+  - Has ownership guards (bypassed by admin role)
+
+### Authentication
+
+1. Use the Google OAuth endpoints <b>(with your browser)</b> to authenticate
+2. The API will return a JWT token upon successful authentication
+3. Include the token in the Authorization header for protected endpoints:
+   ```
+   Authorization: Bearer <your-jwt-token>
+   ```
+
+### Query Parameters
+
+#### Notes Pagination and Filtering
+
+- `page` (number): Page number for pagination (default: 1)
+- `limit` (number): Number of notes per page (default: 10)
+- `tags` (string): Comma-separated list of tags to filter by
+
+Example:
+
+```
+GET /api/notes?page=1&limit=5&tags=work,important
+```
+
+## Testing
+
+```bash
+# unit tests
+npm run test
+
+# e2e tests
+npm run test:e2e
+
+# test coverage
+npm run test:cov
+```
 
 ## License
 
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+This project is licensed under the MIT License.
