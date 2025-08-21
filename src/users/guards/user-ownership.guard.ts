@@ -4,8 +4,9 @@ import {
   ForbiddenException,
   Injectable,
 } from '@nestjs/common';
-import { UsersService } from '../users.service';
+
 import { Role } from 'src/common/enums/role.enum';
+import { UsersService } from '../users.service';
 
 @Injectable()
 export class UserOwnershipGuard implements CanActivate {
@@ -13,15 +14,21 @@ export class UserOwnershipGuard implements CanActivate {
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
     const request = context.switchToHttp().getRequest();
-    const currentUser = request.user;
-    const userId = request.params.id;
+    const { user: currentUser, params } = request;
 
-    if (currentUser.role === Role.ADMIN) return true;
+    if (currentUser.role === Role.ADMIN) {
+      return true;
+    }
 
+    const userId = params.id;
     const user = await this.userService.findById(userId);
 
     if (!user) {
       throw new ForbiddenException('User not found');
+    }
+
+    if (!currentUser._id) {
+      throw new ForbiddenException('You cannot update this user');
     }
 
     if (user._id.toString() !== currentUser._id.toString()) {

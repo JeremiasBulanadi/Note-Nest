@@ -11,7 +11,15 @@ export class CreateNoteDto {
   })
   @IsNotEmpty()
   @IsString()
-  @Transform(({ value }) => value.toString().trim(), { toClassOnly: true })
+  @Transform(
+    ({ value }) => {
+      if (value === null || value === undefined) {
+        return '';
+      }
+      return String(value).trim();
+    },
+    { toClassOnly: true },
+  )
   title: string;
 
   @ApiProperty({
@@ -22,7 +30,15 @@ export class CreateNoteDto {
   })
   @IsNotEmpty()
   @IsString()
-  @Transform(({ value }) => value.toString().trim(), { toClassOnly: true })
+  @Transform(
+    ({ value }) => {
+      if (value === null || value === undefined) {
+        return '';
+      }
+      return String(value).trim();
+    },
+    { toClassOnly: true },
+  )
   content: string;
 
   @ApiProperty({
