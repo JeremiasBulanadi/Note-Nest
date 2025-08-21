@@ -1,9 +1,9 @@
-import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
+import { Injectable } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
+import { Role } from 'src/common/enums/role.enum';
 import { UsersService } from 'src/users/users.service';
 import axios from 'axios';
-import { Role } from 'src/common/enums/role.enum';
 
 @Injectable()
 export class AuthService {
@@ -69,7 +69,6 @@ export class AuthService {
         name: googleUser.name,
         email: googleUser.email,
         role: Role.USER,
-        googleUID: googleUser.id,
       });
     }
 
